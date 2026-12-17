@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mission Book</title>
+<style>
+  :root { --bg:#1b1c1e; --surface:#242528; --border:#35363a; --text:#e8e7e3; --muted:#9a988f; --accent:#e8a33d;
+    --canvas-accent:#35455C; --canvas-line:#DADAD4; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; overflow:hidden; }
+  #app { display:flex; height:100%; }
+
+  /* ---- sidebar ---- */
+  #sidebar { width:300px; flex:none; background:var(--surface); border-right:1px solid var(--border); overflow-y:auto; height:100%; }
+  #sidebar h2 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0; padding:14px 14px 6px; }
+  .legend { font-size:10.5px; color:var(--muted); padding:0 14px 10px; line-height:1.5; }
+  .letter-item { display:flex; align-items:center; gap:8px; padding:7px 14px; cursor:pointer; border-left:3px solid transparent; }
+  .letter-item:hover { background:rgba(255,255,255,.04); }
+  .letter-item.active { background:rgba(232,163,61,.12); border-left-color:var(--accent); }
+  .dots { display:flex; gap:3px; flex:none; }
+  .dot { width:9px; height:9px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
+  .dot.red { background:#d9534f; } .dot.yellow { background:#e8c547; } .dot.green { background:#5cb85c; }
+  .letter-item .num { font-size:11px; color:var(--muted); flex:none; width:22px; }
+  .letter-item .subj { font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; }
+
+  /* ---- main ---- */
+  #main { flex:1; display:flex; flex-direction:column; height:100%; overflow:hidden; }
+  #welcome { margin:auto; text-align:center; color:var(--muted); font-size:14px; max-width:420px; }
+  #welcome h1 { color:var(--text); font-size:20px; }
+
+  header.bar { flex:none; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 20px;
+    display:flex; align-items:center; gap:12px; }
+  header.bar h1 { font-size:15px; margin:0; font-weight:600; }
+  header.bar .sub { font-size:12px; color:var(--muted); }
+  .tabs { display:flex; gap:6px; margin-left:8px; }
+  .tabbtn { padding:6px 14px; border-radius:6px; font-size:12.5px; cursor:pointer; background:transparent;
+    border:1px solid var(--border); color:var(--muted); }
+  .tabbtn.active { background:var(--accent); color:#1b1c1e; border-color:var(--accent); font-weight:600; }
+
+  button { background:var(--accent); color:#1b1c1e; border:none; border-radius:6px; padding:7px 14px;
+    font-size:12.5px; font-weight:600; cursor:pointer; }
+  button.secondary { background:var(--surface); color:var(--text); border:1px solid var(--border); }
+  button:disabled { opacity:.4; cursor:default; }
+
+  #viewport { flex:1; overflow:auto; position:relative; }
+
+  /* ---- pick view ---- */
+  #pickGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:10px; padding:16px 20px 90px; }
+  .tile { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden; cursor:pointer; user-select:none; }
+  .tile.selected { outline:3px solid var(--accent); outline-offset:-3px; }
+  .tile.already { opacity:.45; }
+  .tile img { width:100%; height:140px; object-fit:cover; display:block; background:#111; }
+  .tile .meta { padding:6px 8px; font-size:11px; color:var(--muted); line-height:1.4; }
+  .tile .meta .fn { color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tile .check { position:absolute; top:6px; left:6px; width:22px; height:22px; border-radius:5px; background:rgba(0,0,0,.55);
+    border:1.5px solid #fff; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; }
+  .tile.selected .check { background:var(--accent); border-color:var(--accent); color:#1b1c1e; }
+  #pickBar { position:sticky; bottom:0; background:var(--surface); border-top:1px solid var(--border);
+    padding:12px 20px; display:flex; align-items:center; gap:12px; }
+
+  /* ---- shared split body (main column + text-page preview) ---- */
+  .split-body { flex:1; display:flex; overflow:hidden; min-height:0; }
+  .split-main { flex:1; display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+
+  /* ---- draggable divider ---- */
+  #splitDivider { width:6px; flex:none; background:var(--border); cursor:col-resize; position:relative; }
+  #splitDivider:hover, #splitDivider.dragging { background:var(--accent); }
+
+  /* ---- arrange view ---- */
+  #textColumn { width:620px; flex:none; background:#111; display:flex; flex-direction:column; min-width:260px; }
+  #textColumn h3 { flex:none; margin:0; padding:9px 14px; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted); background:var(--surface); border-bottom:1px solid var(--border); }
+  #textToolbar { flex:none; display:flex; align-items:center; gap:8px; padding:8px 14px; background:var(--surface);
+    border-bottom:1px solid var(--border); }
+  #textToolbar button { padding:5px 10px; font-size:12px; }
+  #textToolbar .sep { width:1px; height:18px; background:var(--border); }
+  #textToolbar #textSaveStatus { font-size:11.5px; color:var(--muted); }
+  .modetabs { display:flex; gap:4px; margin-right:6px; }
+  .modetab { padding:5px 12px; font-size:12px; background:transparent; border:1px solid var(--border); color:var(--muted); }
+  .modetab.active { background:var(--accent); color:#1b1c1e; border-color:var(--accent); font-weight:600; }
+  #textEditorWrap { flex:1; overflow:auto; background:#2a2b2e; padding:24px; }
+  #textFrame { flex:1; border:none; width:100%; background:#fff; }
+  #textEditor {
+    background:#fff; color:#1a1a1a; max-width:560px; margin:0 auto; padding:36px 32px;
+    min-height:400px; box-shadow:0 10px 30px rgba(0,0,0,.4);
+    font-family:'Newsreader', Georgia, serif; font-size:13.5px; line-height:1.55; outline:none;
+  }
+  #textEditor .label { display:block; font-family:'IBM Plex Mono',Consolas,monospace; font-size:10px;
+    letter-spacing:.1em; text-transform:uppercase; color:#8D8B84; margin:14px 0 4px; }
+  #textEditor .lede { font-style:italic; color:#3A3A38; }
+  #textEditor .title { font-size:22px; font-weight:500; margin:0 0 14px; }
+  #textEditor ul.items { list-style:disc; margin:0 0 10px; padding-left:22px; }
+  #textEditor p { margin:0 0 10px; }
+  #textEditor font[size="1"] { font-size:8px; } #textEditor font[size="2"] { font-size:10px; }
+  #textEditor font[size="3"] { font-size:13.5px; } #textEditor font[size="4"] { font-size:16px; }
+  #textEditor font[size="5"] { font-size:19px; } #textEditor font[size="6"] { font-size:24px; }
+  #textEditor font[size="7"] { font-size:30px; }
+  #textColumn .missing { margin:auto; color:var(--muted); font-size:13px; text-align:center; padding:20px; }
+  #pagesBar { flex:none; display:flex; align-items:center; gap:6px; padding:8px 20px; background:#1f2022; border-bottom:1px solid var(--border); }
+  .pagetab { padding:5px 12px; border-radius:5px; font-size:12px; cursor:pointer; background:var(--surface); border:1px solid var(--border); color:var(--muted); }
+  .pagetab.active { background:var(--accent); color:#1b1c1e; border-color:var(--accent); font-weight:600; }
+  #addPageBtn { margin-left:auto; }
+  #stage { flex:1; overflow:auto; display:flex; align-items:flex-start; justify-content:center; padding:24px; }
+  #canvas { position:relative; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,.5); flex:none; }
+  .safe-zone { position:absolute; border:1px dashed rgba(53,69,92,.3); pointer-events:none; }
+  .placed { position:absolute; cursor:move; outline:1px dashed transparent; }
+  .placed:hover, .placed.active { outline:1px dashed var(--accent); }
+  .cropwin { position:absolute; inset:0; overflow:hidden; }
+  .placed img { position:absolute; max-width:none; pointer-events:none; }
+  .handle { position:absolute; background:var(--accent); z-index:5; }
+  .handle.corner { width:11px; height:11px; border-radius:50%; border:2px solid #1b1c1e; cursor:nwse-resize; }
+  .handle.corner.tl { top:-5px; left:-5px; } .handle.corner.tr { top:-5px; right:-5px; cursor:nesw-resize; }
+  .handle.corner.bl { bottom:-5px; left:-5px; cursor:nesw-resize; } .handle.corner.br { bottom:-5px; right:-5px; }
+  .handle.edge { background:rgba(232,163,61,.55); }
+  .handle.edge.top { top:-3px; left:8px; right:8px; height:6px; cursor:ns-resize; }
+  .handle.edge.bottom { bottom:-3px; left:8px; right:8px; height:6px; cursor:ns-resize; }
+  .handle.edge.left { left:-3px; top:8px; bottom:8px; width:6px; cursor:ew-resize; }
+  .handle.edge.right { right:-3px; top:8px; bottom:8px; width:6px; cursor:ew-resize; }
+  .placed:not(:hover):not(.active) .handle { display:none; }
+  .delbtn { position:absolute; top:3px; right:3px; width:18px; height:18px; border-radius:50%; background:#d9534f; color:#fff;
+    font-size:11px; line-height:18px; text-align:center; cursor:pointer; z-index:6; }
+  .rotatebtn { position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--accent); color:#1b1c1e;
+    font-size:13px; line-height:18px; text-align:center; cursor:pointer; z-index:6; font-weight:700; }
+  .placed:not(:hover):not(.active) .delbtn, .placed:not(:hover):not(.active) .rotatebtn { display:none; }
+  .corner-label { position:absolute; font-family:'Courier New',monospace; font-size:9.5px; letter-spacing:.08em; color:var(--canvas-accent); pointer-events:none; }
+  .corner-rule { position:absolute; height:1px; background:var(--canvas-line); pointer-events:none; }
+  #tray { flex:none; height:148px; background:var(--surface); border-top:1px solid var(--border); display:flex; gap:8px; padding:10px 16px; overflow-x:auto; }
+  .trayitem { flex:none; width:110px; height:110px; border-radius:6px; overflow:hidden; cursor:grab; border:1px solid var(--border); position:relative; background:#111; }
+  .trayitem img { width:100%; height:100%; object-fit:cover; display:block; }
+  .trayitem.used { opacity:.35; }
+  .trayitem .fn { position:absolute; bottom:0; left:0; right:0; font-size:9px; padding:2px 4px; background:rgba(0,0,0,.6); color:#fff;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #renderResult { font-size:12px; color:var(--accent); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar">
+    <h2>Letters</h2>
+    <div class="legend">&#9679; pick &nbsp; &#9679; arrange<br>red = nothing, yellow = partial, green = done</div>
+    <div id="letterList"></div>
+  </div>
+  <div id="main">
+    <div id="welcome"><h1>Mission Book</h1><p>Pick a letter on the left to choose its photos and arrange its picture page.</p></div>
+  </div>
+</div>
+<script>
+let letters = [];
+let currentEntry = null;
+let currentView = null; // 'pick' | 'arrange'
+
+const letterList = document.getElementById('letterList');
+const main = document.getElementById('main');
+
+async function loadLetters() {
+  const res = await fetch('/api/letters');
+  const data = await res.json();
+  letters = data.letters;
+  renderSidebar();
+}
+
+function statusDot(n, kind) {
+  // pick: green = picked via this tool, yellow = only has the original email's inline photos, red = nothing
+  if (kind === 'pick') {
+    if (n.picked_count > 0) return 'green';
+    if (n.extracted_count > 0) return 'yellow';
+    return 'red';
+  }
+  if (n.arranged_count > 0) return 'green';
+  if (n.picked_count > 0) return 'yellow';
+  return 'red';
+}
+
+function renderSidebar() {
+  letterList.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  for (const l of letters) {
+    const item = document.createElement('div');
+    item.className = 'letter-item' + (currentEntry === l.entry ? ' active' : '');
+    item.innerHTML = `
+      <span class="dots"><span class="dot ${statusDot(l,'pick')}"></span><span class="dot ${statusDot(l,'arrange')}"></span></span>
+      <span class="num">#${l.entry}</span>
+      <span class="subj" title="${l.subject.replace(/"/g,'&quot;')}">${l.subject}</span>`;
+    item.addEventListener('click', () => {
+      const wantsArrange = currentView === 'arrange' && l.picked_count > 0;
+      navigate(l.entry, wantsArrange ? 'arrange' : 'pick');
+    });
+    letterList.appendChild(item);
+  }
+  letterList.appendChild(frag);
+}
+
+function navigate(entry, view) {
+  location.hash = `#/letter/${entry}/${view}`;
+}
+
+window.addEventListener('hashchange', route);
+function route() {
+  const m = location.hash.match(/#\/letter\/(\d+)\/(pick|arrange)/);
+  if (!m) {
+    currentEntry = null; currentView = null;
+    main.innerHTML = '<div id="welcome"><h1>Mission Book</h1><p>Pick a letter on the left to choose its photos and arrange its picture page.</p></div>';
+    renderSidebar();
+    return;
+  }
+  currentEntry = parseInt(m[1], 10);
+  currentView = m[2];
+  renderSidebar();
+  if (currentView === 'pick') renderPickView(currentEntry);
+  else renderArrangeView(currentEntry);
+}
+
+function viewHeader(letter, active) {
+  return `
+    <header class="bar">
+      <h1>#${letter.entry} &mdash; ${letter.subject}</h1>
+      <span class="sub">${letter.range_start} &rarr; ${letter.range_end}</span>
+      <div class="tabs">
+        <div class="tabbtn ${active==='pick'?'active':''}" id="tabPick">Pick photos</div>
+        <div class="tabbtn ${active==='arrange'?'active':''}" id="tabArrange">Arrange</div>
+      </div>
+    </header>`;
+}
+
+function savedDividerWidth() {
+  try { return parseInt(localStorage.getItem('textColumnWidth'), 10) || 620; }
+  catch (e) { return 620; }
+}
+
+function textColumnHtml(entry) {
+  return `
+    <div id="splitDivider"></div>
+    <div id="textColumn" style="width:${savedDividerWidth()}px">
+      <h3>Letter text</h3>
+      <div id="textToolbar">
+        <div class="modetabs">
+          <button class="modetab active" id="editModeBtn">Edit</button>
+          <button class="modetab" id="renderedModeBtn">Rendered</button>
+        </div>
+        <button class="secondary" id="fontDownBtn" title="Decrease font size of selection">A&minus;</button>
+        <button class="secondary" id="fontUpBtn" title="Increase font size of selection">A+</button>
+        <div class="sep"></div>
+        <button id="textSaveBtn">Save &amp; re-render</button>
+        <span id="textSaveStatus"></span>
+      </div>
+      <div id="textEditorWrap"><div id="textEditor" contenteditable="true"></div></div>
+      <iframe id="textFrame" src="/textpdf/${entry}" style="display:none;"></iframe>
+    </div>`;
+}
+
+function wireSplitDivider() {
+  const divider = document.getElementById('splitDivider');
+  const col = document.getElementById('textColumn');
+  if (!divider || !col) return;
+  divider.addEventListener('mousedown', e => {
+    e.preventDefault();
+    divider.classList.add('dragging');
+    const startX = e.clientX;
+    const startWidth = col.getBoundingClientRect().width;
+    function onMove(ev) {
+      const dx = startX - ev.clientX; // dragging left grows the text column
+      const newWidth = Math.max(260, Math.min(window.innerWidth - 420, startWidth + dx));
+      col.style.width = newWidth + 'px';
+    }
+    function onUp() {
+      divider.classList.remove('dragging');
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      try { localStorage.setItem('textColumnWidth', String(Math.round(col.getBoundingClientRect().width))); }
+      catch (e) {}
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+}
+
+function adjustFontSize(delta) {
+  const editor = document.getElementById('textEditor');
+  editor.focus();
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+  const current = parseInt(document.queryCommandValue('fontSize'), 10) || 3;
+  const next = Math.max(1, Math.min(7, current + delta));
+  document.execCommand('fontSize', false, String(next));
+}
+
+function wireTextColumn(entry) {
+  wireSplitDivider();
+  const editor = document.getElementById('textEditor');
+  const frame = document.getElementById('textFrame');
+  const editBtn = document.getElementById('editModeBtn');
+  const renderedBtn = document.getElementById('renderedModeBtn');
+  const editorWrap = document.getElementById('textEditorWrap');
+
+  fetch(`/api/text-content?entry=${entry}`).then(r => r.json()).then(d => {
+    editor.innerHTML = d.html;
+  }).catch(() => {
+    editor.innerHTML = '<p style="color:#b33;">Couldn\'t load this letter\'s text &mdash; is the server still running?</p>';
+  });
+
+  function showEdit() {
+    editorWrap.style.display = ''; frame.style.display = 'none';
+    editBtn.classList.add('active'); renderedBtn.classList.remove('active');
+  }
+  function showRendered() {
+    editorWrap.style.display = 'none'; frame.style.display = '';
+    editBtn.classList.remove('active'); renderedBtn.classList.add('active');
+  }
+  editBtn.addEventListener('click', showEdit);
+  renderedBtn.addEventListener('click', showRendered);
+
+  document.getElementById('fontDownBtn').addEventListener('click', () => adjustFontSize(-1));
+  document.getElementById('fontUpBtn').addEventListener('click', () => adjustFontSize(1));
+  document.getElementById('textSaveBtn').addEventListener('click', async () => {
+    const status = document.getElementById('textSaveStatus');
+    status.textContent = 'Saving + re-rendering...';
+    try {
+      const res = await fetch('/api/text-content', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ entry, html: editor.innerHTML }) });
+      const data = await res.json();
+      status.textContent = data.dest ? 'Saved.' : ('Error: ' + data.error);
+      if (data.dest) frame.src = `/textpdf/${entry}?t=${Date.now()}`; // bust cache so Rendered view shows the update
+    } catch (e) {
+      status.textContent = 'Could not reach the server.';
+    }
+  });
+}
+
+function wireTabs(entry, onArrangeClick) {
+  document.getElementById('tabPick').addEventListener('click', () => navigate(entry, 'pick'));
+  document.getElementById('tabArrange').addEventListener('click', onArrangeClick || (() => navigate(entry, 'arrange')));
+}
+
+/* ================= PICK VIEW ================= */
+async function renderPickView(entry) {
+  const letter = letters.find(l => l.entry === entry);
+  main.innerHTML = viewHeader(letter, 'pick') + `
+    <div class="split-body">
+      <div class="split-main">
+        <div id="viewport">
+          <div id="pickGrid"></div>
+        </div>
+        <div id="pickBar">
+          <button class="secondary" id="selectAllBtn">Select all</button>
+          <button class="secondary" id="clearBtn">Clear</button>
+          <span><strong id="pickCount">0</strong> selected &mdash; hit "Arrange" above to use them</span>
+        </div>
+      </div>
+      ${textColumnHtml(entry)}
+    </div>`;
+  wireTextColumn(entry);
+
+  const [photosRes, selectedRes] = await Promise.all([
+    fetch(`/api/photos?entry=${entry}`), fetch(`/api/selected?entry=${entry}`)
+  ]);
+  const photosData = await photosRes.json();
+  const selectedData = await selectedRes.json();
+  const alreadyPicked = new Set(selectedData.photos.map(p => p.file));
+
+  const grid = document.getElementById('pickGrid');
+  // remember anything already picked (this session or a past one) as pre-checked, not just dimmed
+  let selected = new Set(
+    photosData.photos
+      .filter(p => alreadyPicked.has(`${p.area}__${p.filename}`.replace(/\//g,'_')))
+      .map(p => p.id)
+  );
+  const countEl = document.getElementById('pickCount');
+
+  wireTabs(entry, async () => {
+    await fetch('/api/pick', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ entry, ids: [...selected] }) });
+    await loadLetters();
+    navigate(entry, 'arrange');
+  });
+
+  function update() { countEl.textContent = selected.size; }
+  update();
+
+  for (const p of photosData.photos) {
+    const tile = document.createElement('div');
+    tile.className = 'tile' + (selected.has(p.id) ? ' selected' : '');
+    tile.innerHTML = `
+      <div class="check">${selected.has(p.id) ? '&#10003;' : ''}</div>
+      <img src="/thumb/${p.id}" loading="lazy">
+      <div class="meta"><div class="fn">${p.filename}</div><div>${p.date.slice(0,16).replace('T',' ')} &middot; ${p.area}</div></div>`;
+    tile.addEventListener('click', () => {
+      if (selected.has(p.id)) { selected.delete(p.id); tile.classList.remove('selected'); tile.querySelector('.check').innerHTML=''; }
+      else { selected.add(p.id); tile.classList.add('selected'); tile.querySelector('.check').innerHTML = '&#10003;'; }
+      update();
+    });
+    grid.appendChild(tile);
+  }
+
+  document.getElementById('selectAllBtn').addEventListener('click', () => {
+    selected = new Set(photosData.photos.map(p => p.id));
+    grid.querySelectorAll('.tile').forEach(t => { t.classList.add('selected'); t.querySelector('.check').innerHTML='&#10003;'; });
+    update();
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    selected.clear();
+    grid.querySelectorAll('.tile').forEach(t => { t.classList.remove('selected'); t.querySelector('.check').innerHTML=''; });
+    update();
+  });
+}
+
+/* ================= ARRANGE VIEW ================= */
+async function renderArrangeView(entry) {
+  const letter = letters.find(l => l.entry === entry);
+  main.innerHTML = viewHeader(letter, 'arrange') + `
+    <div class="split-body">
+      <div class="split-main">
+        <div id="pagesBar"></div>
+        <div id="stage"><div id="canvas"></div></div>
+        <div id="tray"></div>
+      </div>
+      ${textColumnHtml(entry)}
+    </div>`;
+  wireTabs(entry);
+  wireTextColumn(entry);
+
+  const headerBar = document.querySelector('header.bar');
+  const renderBtn = document.createElement('button');
+  renderBtn.textContent = 'Render PDF';
+  renderBtn.id = 'renderBtn';
+  const renderResult = document.createElement('span');
+  renderResult.id = 'renderResult';
+  headerBar.appendChild(renderBtn);
+  headerBar.appendChild(renderResult);
+
+  const [selRes, layoutRes] = await Promise.all([
+    fetch(`/api/selected?entry=${entry}`), fetch(`/api/layout?entry=${entry}`)
+  ]);
+  const trayData = (await selRes.json()).photos; // [{file, nw, nh}]
+  const layout = await layoutRes.json();
+
+  if (trayData.length === 0) {
+    document.getElementById('stage').innerHTML =
+      '<div style="margin:auto;color:var(--muted);font-size:14px;">No photos picked yet for this letter &mdash; go to "Pick photos" first.</div>';
+    document.getElementById('pagesBar').style.display = 'none';
+    return;
+  }
+
+  const PAGE_PX = 700;
+  const MARGIN_IN = 0.625, PAGE_IN = 8.75;
+  const MARGIN_FRAC = MARGIN_IN / PAGE_IN;
+  let pages = (layout.pages && layout.pages.length) ? layout.pages : [{photos: []}];
+  let activePage = 0;
+  let zCounter = 1;
+
+  const canvas = document.getElementById('canvas');
+  const pagesBar = document.getElementById('pagesBar');
+  const tray = document.getElementById('tray');
+  canvas.style.width = PAGE_PX + 'px';
+  canvas.style.height = PAGE_PX + 'px';
+
+  function findTrayPhoto(file) { return trayData.find(t => t.file === file); }
+  function previewUrl(file) { return `/selected-preview/${entry}/${encodeURIComponent(file)}`; }
+
+  function renderPagesBar() {
+    pagesBar.innerHTML = '';
+    pages.forEach((p, i) => {
+      const tab = document.createElement('div');
+      tab.className = 'pagetab' + (i === activePage ? ' active' : '');
+      tab.textContent = 'Page ' + (i + 1);
+      tab.addEventListener('click', () => { activePage = i; renderAll(); });
+      pagesBar.appendChild(tab);
+    });
+    const add = document.createElement('div');
+    add.id = 'addPageBtn';
+    add.className = 'pagetab';
+    add.textContent = '+ Add page';
+    add.addEventListener('click', () => { pages.push({photos: []}); activePage = pages.length - 1; renderAll(); });
+    pagesBar.appendChild(add);
+    if (pages.length > 1) {
+      const del = document.createElement('div');
+      del.className = 'pagetab';
+      del.textContent = 'Delete this page';
+      del.addEventListener('click', () => { pages.splice(activePage,1); activePage = Math.max(0,activePage-1); renderAll(); });
+      pagesBar.appendChild(del);
+    }
+  }
+
+  const SAFE_MIN = MARGIN_FRAC, SAFE_MAX = 1 - MARGIN_FRAC;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function renderSafeZone() {
+    const z = document.createElement('div');
+    z.className = 'safe-zone';
+    const m = MARGIN_FRAC * PAGE_PX;
+    z.style.left = m+'px'; z.style.top = m+'px';
+    z.style.width = (PAGE_PX - 2*m)+'px'; z.style.height = (PAGE_PX - 2*m)+'px';
+    canvas.appendChild(z);
+  }
+
+  function renderCornerLabel() {
+    const m = MARGIN_FRAC * PAGE_PX;
+    canvas.querySelectorAll('.corner-label,.corner-rule').forEach(e => e.remove());
+    const label = document.createElement('div');
+    label.className = 'corner-label'; label.style.left = m+'px'; label.style.top = m+'px';
+    label.textContent = letter.range_start + ' to ' + letter.range_end;
+    canvas.appendChild(label);
+    const num = document.createElement('div');
+    num.className = 'corner-label'; num.style.left = m+'px'; num.style.top = (m+14)+'px';
+    num.textContent = 'No. ' + String(entry).padStart(3,'0');
+    canvas.appendChild(num);
+    const rule = document.createElement('div');
+    rule.className = 'corner-rule'; rule.style.left = m+'px'; rule.style.top = (m+30)+'px'; rule.style.width = '150px';
+    canvas.appendChild(rule);
+  }
+
+  function renderTray() {
+    tray.innerHTML = '';
+    const used = new Set(pages.flatMap(pg => pg.photos.map(p => p.file)));
+    for (const t of trayData) {
+      const el = document.createElement('div');
+      el.className = 'trayitem' + (used.has(t.file) ? ' used' : '');
+      el.draggable = true;
+      el.innerHTML = `<img src="${previewUrl(t.file)}"><div class="fn">${t.file}</div>`;
+      el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', t.file));
+      tray.appendChild(el);
+    }
+  }
+
+  function px(f) { return f * PAGE_PX; }
+  function layoutPlacedEl(s, el, img) {
+    el.style.left = px(s.frame.x)+'px'; el.style.top = px(s.frame.y)+'px';
+    el.style.width = px(s.frame.w)+'px'; el.style.height = px(s.frame.h)+'px';
+    const rot = s.rotation || 0;
+    const swapped = (rot === 90 || rot === 270);
+    // pre-rotation box: swapped so that after the CSS rotation it visually fills image.w x image.h
+    const iw = swapped ? s.image.h : s.image.w, ih = swapped ? s.image.w : s.image.h;
+    const cx = (px(s.image.x) - px(s.frame.x)) + px(s.image.w)/2;
+    const cy = (px(s.image.y) - px(s.frame.y)) + px(s.image.h)/2;
+    img.style.width = px(iw)+'px'; img.style.height = px(ih)+'px';
+    img.style.left = (cx - px(iw)/2)+'px'; img.style.top = (cy - px(ih)/2)+'px';
+    img.style.transform = rot ? `rotate(${rot}deg)` : '';
+  }
+  function rotatePhoto(s, el, img) {
+    s.rotation = ((s.rotation || 0) + 90) % 360;
+    // swap the frame's dimensions around its own center, then re-fit the image to it
+    // uncropped (fine-tuned crops don't carry a well-defined meaning across a rotation)
+    const cx = s.frame.x + s.frame.w/2, cy = s.frame.y + s.frame.h/2;
+    const newW = s.frame.h, newH = s.frame.w;
+    s.frame.x = clamp(cx - newW/2, SAFE_MIN, SAFE_MAX - newW);
+    s.frame.y = clamp(cy - newH/2, SAFE_MIN, SAFE_MAX - newH);
+    s.frame.w = newW; s.frame.h = newH;
+    s.image.x = s.frame.x; s.image.y = s.frame.y; s.image.w = s.frame.w; s.image.h = s.frame.h;
+    layoutPlacedEl(s, el, img);
+  }
+  function setActive(el) { canvas.querySelectorAll('.placed').forEach(p=>p.classList.remove('active')); el.classList.add('active'); el.style.zIndex = zCounter++; }
+
+  function makePlacedEl(s) {
+    const t = findTrayPhoto(s.file);
+    const el = document.createElement('div'); el.className = 'placed'; el.dataset.file = s.file; el.style.zIndex = zCounter++;
+    const cropwin = document.createElement('div'); cropwin.className = 'cropwin'; el.appendChild(cropwin);
+    const img = document.createElement('img'); img.src = previewUrl(t.file); cropwin.appendChild(img);
+    const del = document.createElement('div'); del.className = 'delbtn'; del.textContent = '✕';
+    del.addEventListener('mousedown', e => e.stopPropagation());
+    del.addEventListener('click', () => { pages[activePage].photos = pages[activePage].photos.filter(p=>p!==s); renderAll(); });
+    el.appendChild(del);
+    const rotateBtn = document.createElement('div'); rotateBtn.className = 'rotatebtn'; rotateBtn.textContent = '⟳';
+    rotateBtn.addEventListener('mousedown', e => e.stopPropagation());
+    rotateBtn.addEventListener('click', () => rotatePhoto(s, el, img));
+    el.appendChild(rotateBtn);
+    ['tl','tr','bl','br'].forEach(pos => { const h=document.createElement('div'); h.className='handle corner '+pos;
+      h.addEventListener('mousedown', e=>startCornerDrag(e,s,el,img,pos)); el.appendChild(h); });
+    ['top','bottom','left','right'].forEach(pos => { const h=document.createElement('div'); h.className='handle edge '+pos;
+      h.addEventListener('mousedown', e=>startEdgeDrag(e,s,el,img,pos)); el.appendChild(h); });
+    el.addEventListener('mousedown', e => { if (e.target!==el && e.target!==img && e.target!==cropwin) return; startMove(e,s,el,img); });
+    layoutPlacedEl(s, el, img);
+    return el;
+  }
+
+  function startMove(e,s,el,img) {
+    e.preventDefault(); setActive(el);
+    const sx=e.clientX, sy=e.clientY, orig=JSON.parse(JSON.stringify(s));
+    function onMove(ev){ const dx=(ev.clientX-sx)/PAGE_PX, dy=(ev.clientY-sy)/PAGE_PX;
+      const newX = clamp(orig.frame.x+dx, SAFE_MIN, SAFE_MAX-orig.frame.w);
+      const newY = clamp(orig.frame.y+dy, SAFE_MIN, SAFE_MAX-orig.frame.h);
+      const dxApplied = newX - orig.frame.x, dyApplied = newY - orig.frame.y;
+      s.frame.x=newX; s.frame.y=newY; s.image.x=orig.image.x+dxApplied; s.image.y=orig.image.y+dyApplied;
+      layoutPlacedEl(s,el,img); }
+    function onUp(){ document.removeEventListener('mousemove',onMove); document.removeEventListener('mouseup',onUp); }
+    document.addEventListener('mousemove',onMove); document.addEventListener('mouseup',onUp);
+  }
+  function startCornerDrag(e,s,el,img,pos) {
+    e.preventDefault(); e.stopPropagation(); setActive(el);
+    const sx=e.clientX, orig=JSON.parse(JSON.stringify(s)), MIN=0.03;
+    function onMove(ev){ const dx=(ev.clientX-sx)/PAGE_PX;
+      let factor;
+      if (pos==='br') factor=(orig.frame.w+dx)/orig.frame.w;
+      else if (pos==='tl') factor=(orig.frame.w-dx)/orig.frame.w;
+      else if (pos==='tr') factor=(orig.frame.w+dx)/orig.frame.w;
+      else factor=(orig.frame.w-dx)/orig.frame.w;
+      factor = Math.max(MIN/orig.frame.w, factor);
+      const ax=(pos==='br'||pos==='tr')?orig.frame.x:orig.frame.x+orig.frame.w;
+      const ay=(pos==='br'||pos==='bl')?orig.frame.y:orig.frame.y+orig.frame.h;
+      const growX=(pos==='br'||pos==='tr')?1:-1, growY=(pos==='br'||pos==='bl')?1:-1;
+      const maxFX=(growX>0 ? (SAFE_MAX-ax) : (ax-SAFE_MIN)) / orig.frame.w;
+      const maxFY=(growY>0 ? (SAFE_MAX-ay) : (ay-SAFE_MIN)) / orig.frame.h;
+      factor = Math.min(factor, maxFX, maxFY);
+      const newW=orig.frame.w*factor, newH=orig.frame.h*factor;
+      const newFrameX=(pos==='br'||pos==='tr')?ax:ax-newW;
+      const newFrameY=(pos==='br'||pos==='bl')?ay:ay-newH;
+      s.image.x=ax+(orig.image.x-ax)*factor; s.image.y=ay+(orig.image.y-ay)*factor;
+      s.image.w=orig.image.w*factor; s.image.h=orig.image.h*factor;
+      s.frame.x=newFrameX; s.frame.y=newFrameY; s.frame.w=newW; s.frame.h=newH;
+      layoutPlacedEl(s,el,img); }
+    function onUp(){ document.removeEventListener('mousemove',onMove); document.removeEventListener('mouseup',onUp); }
+    document.addEventListener('mousemove',onMove); document.addEventListener('mouseup',onUp);
+  }
+  function startEdgeDrag(e,s,el,img,pos) {
+    e.preventDefault(); e.stopPropagation(); setActive(el);
+    const sx=e.clientX, sy=e.clientY, orig=JSON.parse(JSON.stringify(s)), MIN=0.03;
+    function onMove(ev){ const dx=(ev.clientX-sx)/PAGE_PX, dy=(ev.clientY-sy)/PAGE_PX;
+      if (pos==='right') s.frame.w=clamp(orig.frame.w+dx, MIN, SAFE_MAX-orig.frame.x);
+      else if (pos==='left'){ const nw=clamp(orig.frame.w-dx, MIN, (orig.frame.x+orig.frame.w)-SAFE_MIN);
+        s.frame.x=orig.frame.x+(orig.frame.w-nw); s.frame.w=nw; }
+      else if (pos==='bottom') s.frame.h=clamp(orig.frame.h+dy, MIN, SAFE_MAX-orig.frame.y);
+      else if (pos==='top'){ const nh=clamp(orig.frame.h-dy, MIN, (orig.frame.y+orig.frame.h)-SAFE_MIN);
+        s.frame.y=orig.frame.y+(orig.frame.h-nh); s.frame.h=nh; }
+      layoutPlacedEl(s,el,img); }
+    function onUp(){ document.removeEventListener('mousemove',onMove); document.removeEventListener('mouseup',onUp); }
+    document.addEventListener('mousemove',onMove); document.addEventListener('mouseup',onUp);
+  }
+
+  function renderCanvas() { canvas.innerHTML=''; renderSafeZone(); pages[activePage].photos.forEach(s=>canvas.appendChild(makePlacedEl(s))); renderCornerLabel(); }
+  function renderAll() { renderPagesBar(); renderCanvas(); renderTray(); }
+
+  canvas.addEventListener('dragover', e => e.preventDefault());
+  canvas.addEventListener('drop', e => {
+    e.preventDefault();
+    const file = e.dataTransfer.getData('text/plain');
+    const t = findTrayPhoto(file);
+    if (!t) return;
+    const rect = canvas.getBoundingClientRect();
+    const dropX=(e.clientX-rect.left)/PAGE_PX, dropY=(e.clientY-rect.top)/PAGE_PX;
+    const aspect = t.nw/t.nh;
+    const safeSize = SAFE_MAX - SAFE_MIN;
+    let w=Math.min(0.32, safeSize), h=w/aspect;
+    if (h>safeSize){ h=safeSize; w=h*aspect; }
+    const x = clamp(dropX-w/2, SAFE_MIN, SAFE_MAX-w), y = clamp(dropY-h/2, SAFE_MIN, SAFE_MAX-h);
+    pages[activePage].photos.push({ file, frame:{x,y,w,h}, image:{x,y,w,h} });
+    renderAll();
+  });
+
+  document.getElementById('renderBtn').addEventListener('click', async () => {
+    renderResult.textContent = 'Saving + rendering...';
+    await fetch('/api/layout', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ entry, pages }) });
+    const res = await fetch('/api/render', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ entry }) });
+    const data = await res.json();
+    renderResult.textContent = data.dest ? `PDF: ${data.dest}` : `Error: ${data.error}`;
+    loadLetters();
+  });
+
+  renderAll();
+}
+
+loadLetters().then(route);
+</script>
+</body></html>
