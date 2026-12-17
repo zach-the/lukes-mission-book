@@ -1,0 +1,499 @@
+[
+  {
+    "entry": 1,
+    "file": "email-001.html",
+    "mbox_idx": 77,
+    "subject": "First email!!!",
+    "date_iso": "2024-10-15T21:18:44+08:00"
+  },
+  {
+    "entry": 2,
+    "file": "email-002.html",
+    "mbox_idx": 73,
+    "subject": "\"Every man shall hear the gospel in his own tongue\"",
+    "date_iso": "2024-10-29T10:18:47+08:00"
+  },
+  {
+    "entry": 3,
+    "file": "email-003.html",
+    "mbox_idx": 14,
+    "subject": "MTC you later!",
+    "date_iso": "2024-11-19T23:19:39+08:00"
+  },
+  {
+    "entry": 4,
+    "file": "email-004.html",
+    "mbox_idx": 2,
+    "subject": "The field!",
+    "date_iso": "2024-11-25T22:22:20+08:00"
+  },
+  {
+    "entry": 5,
+    "file": "email-005.html",
+    "mbox_idx": 24,
+    "subject": "I am Spiderman! 🕸",
+    "date_iso": "2024-12-02T16:41:12+08:00"
+  },
+  {
+    "entry": 6,
+    "file": "email-006.html",
+    "mbox_idx": 68,
+    "subject": "Seafood!",
+    "date_iso": "2024-12-09T18:12:19+08:00"
+  },
+  {
+    "entry": 7,
+    "file": "email-007.html",
+    "mbox_idx": 1,
+    "subject": "Pretty busy week",
+    "date_iso": "2024-12-16T12:41:02+08:00"
+  },
+  {
+    "entry": 8,
+    "file": "email-008.html",
+    "mbox_idx": 70,
+    "subject": "\"Feelin blessed, [sometimes] stressed. Got the sunshine on my Sunday best.\"",
+    "date_iso": "2024-12-23T13:00:00+08:00"
+  },
+  {
+    "entry": 9,
+    "file": "email-009.html",
+    "mbox_idx": 57,
+    "subject": "Merry late Christmas and happy early New Year!!!",
+    "date_iso": "2024-12-30T16:12:33+08:00"
+  },
+  {
+    "entry": 10,
+    "file": "email-010.html",
+    "mbox_idx": 64,
+    "subject": "\"I dodge a bullet and I walk across a landmine. Woooaaah. I'm still alive.\"",
+    "date_iso": "2025-01-06T11:30:00+08:00"
+  },
+  {
+    "entry": 11,
+    "file": "email-011.html",
+    "mbox_idx": 15,
+    "subject": "\"Mmmmm. I don't understand this [language]\"",
+    "date_iso": "2025-01-13T11:55:00+08:00"
+  },
+  {
+    "entry": 12,
+    "file": "email-012.html",
+    "mbox_idx": 59,
+    "subject": "\"You don't deserve a point of view if the only thing you see is you.\"",
+    "date_iso": "2025-01-20T16:20:20+08:00"
+  },
+  {
+    "entry": 13,
+    "file": "email-013.html",
+    "mbox_idx": 67,
+    "subject": "\"Time is like a leaf in the wind. Either it's time well spent or time  I've wasted. Don't waste it.\"",
+    "date_iso": "2025-01-27T13:07:09+08:00"
+  },
+  {
+    "entry": 14,
+    "file": "email-014.html",
+    "mbox_idx": 43,
+    "subject": "\"My heart is like a stallion, they love it more when it's broken\"",
+    "date_iso": "2025-02-03T17:48:50+08:00"
+  },
+  {
+    "entry": 15,
+    "file": "email-015.html",
+    "mbox_idx": 12,
+    "subject": "\"Make you banana pancakes, pretend like it's the weekend now.\"",
+    "date_iso": "2025-02-10T12:30:00+08:00"
+  },
+  {
+    "entry": 16,
+    "file": "email-016.html",
+    "mbox_idx": 30,
+    "subject": "\"I don't wanna say goodbye cuz this one means forever.\"",
+    "date_iso": "2025-02-17T11:53:58+08:00"
+  },
+  {
+    "entry": 17,
+    "file": "email-017.html",
+    "mbox_idx": 71,
+    "subject": "\"And it was all yellow.\"",
+    "date_iso": "2025-02-24T18:02:59+08:00"
+  },
+  {
+    "entry": 18,
+    "file": "email-018.html",
+    "mbox_idx": 38,
+    "subject": "\"Don't you worry, don't you worry child. See heaven's got a plan for you.\"",
+    "date_iso": "2025-03-03T17:09:22+08:00"
+  },
+  {
+    "entry": 19,
+    "file": "email-019.html",
+    "mbox_idx": 72,
+    "subject": "\"Staring in your eyes, everything simplifies. Leave it all behind,  everything simplifies.\"",
+    "date_iso": "2025-03-10T16:07:25+08:00"
+  },
+  {
+    "entry": 20,
+    "file": "email-020.html",
+    "mbox_idx": 69,
+    "subject": "\"And I ran.\"",
+    "date_iso": "2025-03-31T15:15:26+08:00"
+  },
+  {
+    "entry": 21,
+    "file": "email-021.html",
+    "mbox_idx": 54,
+    "subject": "\"Take me to church...oh good God let me give you my life.\"",
+    "date_iso": "2025-04-07T16:53:12+08:00"
+  },
+  {
+    "entry": 22,
+    "file": "email-022.html",
+    "mbox_idx": 61,
+    "subject": "\"Going back to the corner where I first saw you. I'm gonna camp in my  sleeping bag, I'm not gonna move. I got some words on carboard, got your  picture in my hand saying, \"If you've seen [Jesus] can you tell [Him] where I am.\"",
+    "date_iso": "2025-04-14T17:12:05+08:00"
+  },
+  {
+    "entry": 23,
+    "file": "email-023.html",
+    "mbox_idx": 4,
+    "subject": "\"I would walk 500 miles and I would walk 500 more just to be the man  who walked a thousand miles to [tagbalay] your door.\"",
+    "date_iso": "2025-04-21T15:49:15+08:00"
+  },
+  {
+    "entry": 24,
+    "file": "email-024.html",
+    "mbox_idx": 0,
+    "subject": "\"I was lost within the darkness but then I found [Him], I found you!\"",
+    "date_iso": "2025-04-28T15:18:54+08:00"
+  },
+  {
+    "entry": 25,
+    "file": "email-025.html",
+    "mbox_idx": 22,
+    "subject": "\"Everybody's got something to hide except for me and my monkey!\"",
+    "date_iso": "2025-05-05T17:40:03+08:00"
+  },
+  {
+    "entry": 26,
+    "file": "email-026.html",
+    "mbox_idx": 60,
+    "subject": "\"Lights will guide you home. And ignite your bones. And I will try,  to fix you.\"",
+    "date_iso": "2025-05-19T18:02:06+08:00"
+  },
+  {
+    "entry": 27,
+    "file": "email-027.html",
+    "mbox_idx": 44,
+    "subject": "\"You and me and all of the people with nothing to do. Nothing to  lose. And it's you and me and all of the reasons. I don't know why I can't  keep my eyes off of you.\"",
+    "date_iso": "2025-05-26T18:06:38+08:00"
+  },
+  {
+    "entry": 28,
+    "file": "email-028.html",
+    "mbox_idx": 39,
+    "subject": "\"But it's just the price I pay, destiny is calling me. Open up my  eager eyes! I'm Mr. Brightside.\"",
+    "date_iso": "2025-06-02T18:04:57+08:00"
+  },
+  {
+    "entry": 29,
+    "file": "email-029.html",
+    "mbox_idx": 51,
+    "subject": "\"But you didn't have to cut me off. Have your friends collect your  records and you change your number. Listen I don't need that though. Now  you're just somebody that I used to know.\"",
+    "date_iso": "2025-06-09T18:08:19+08:00"
+  },
+  {
+    "entry": 30,
+    "file": "email-030.html",
+    "mbox_idx": 5,
+    "subject": "\"Hello. It's me.\"",
+    "date_iso": "2025-06-16T18:02:02+08:00"
+  },
+  {
+    "entry": 31,
+    "file": "email-031.html",
+    "mbox_idx": 56,
+    "subject": "\"First things first Imma say all the words inside my head. I'm fired  up and tired of the way that things have been.\"",
+    "date_iso": "2025-06-23T17:59:38+08:00"
+  },
+  {
+    "entry": 32,
+    "file": "email-032.html",
+    "mbox_idx": 31,
+    "subject": "\"Sing with me, sing for the years. Sing for the laughter and sing for  the tears. Sing with me, just for today. Never tomorrow come on and take me away.\"",
+    "date_iso": "2025-06-30T17:50:19+08:00"
+  },
+  {
+    "entry": 33,
+    "file": "email-033.html",
+    "mbox_idx": 65,
+    "subject": "\"If I can last 30 rounds, there's no reason you should ever have your  head down. There goes the fighter! That's what they'll say to me. This one's  a fighter.\"",
+    "date_iso": "2025-07-07T17:57:02+08:00"
+  },
+  {
+    "entry": 34,
+    "file": "email-034.html",
+    "mbox_idx": 10,
+    "subject": "\"So why don't we go somewhere only we know.\"",
+    "date_iso": "2025-07-14T17:34:33+08:00"
+  },
+  {
+    "entry": 35,
+    "file": "email-035.html",
+    "mbox_idx": 20,
+    "subject": "\"Every step you take. Every move you make. Every bond you break,  every breath you take, I'll be watching you.\"",
+    "date_iso": "2025-07-21T17:19:52+08:00"
+  },
+  {
+    "entry": 36,
+    "file": "email-036.html",
+    "mbox_idx": 35,
+    "subject": "Re: Happy Late Birthday!! And other random thoughts of mine",
+    "date_iso": "2025-07-21T22:17:14+08:00"
+  },
+  {
+    "entry": 37,
+    "file": "email-037.html",
+    "mbox_idx": 6,
+    "subject": "\"Why you gotta be so rude? don't you know I'm human too?\"",
+    "date_iso": "2025-07-28T17:54:08+08:00"
+  },
+  {
+    "entry": 38,
+    "file": "email-038.html",
+    "mbox_idx": 29,
+    "subject": "\"As we watched the sun set over the castle on the hill.\"",
+    "date_iso": "2025-08-04T16:19:26+08:00"
+  },
+  {
+    "entry": 39,
+    "file": "email-039.html",
+    "mbox_idx": 34,
+    "subject": "\"So why don't we go somewhere only we know?\"",
+    "date_iso": "2025-08-11T16:03:15+08:00"
+  },
+  {
+    "entry": 40,
+    "file": "email-040.html",
+    "mbox_idx": 63,
+    "subject": "\"I found a reason for me to change who I used to be. A reason to  start over new. And the reason is you.\"",
+    "date_iso": "2025-08-18T17:11:06+08:00"
+  },
+  {
+    "entry": 41,
+    "file": "email-041.html",
+    "mbox_idx": 3,
+    "subject": "\"My heart's a stereo. It beats for you so listen close. Hear my  thoughts in every note. Make me your radio. Turn me up when you feel low.  This melody was meant for you so sing along to my radio.\"",
+    "date_iso": "2025-08-25T17:31:22+08:00"
+  },
+  {
+    "entry": 42,
+    "file": "email-042.html",
+    "mbox_idx": 47,
+    "subject": "\"And I don't want the world to see me, cuz I don't think that they'd  understand. When everything's meant to be broken, I just want you to know who  I am.\"",
+    "date_iso": "2025-09-01T16:22:21+08:00"
+  },
+  {
+    "entry": 43,
+    "file": "email-043.html",
+    "mbox_idx": 9,
+    "subject": "\"Couldn't cut it as a wise man, never msde it as a poor man stealing.  This is how you remind me of what I really am.\"",
+    "date_iso": "2025-09-08T18:03:49+08:00"
+  },
+  {
+    "entry": 44,
+    "file": "email-044.html",
+    "mbox_idx": 28,
+    "subject": "\"And still those voices are calling from far away. Wake you up in the  middle of the night, just to hear them say:\"",
+    "date_iso": "2025-09-15T16:31:59+08:00"
+  },
+  {
+    "entry": 45,
+    "file": "email-045.html",
+    "mbox_idx": 18,
+    "subject": "\"Ain't no rest for the wicked. Money don't grow on trees. I got bills  to pay, I got mouths to feed. Ain't nothin in the world for free. No I can't  slow down. I can't hold back though you know I wish I could. No there ain't  no rest for the wicked, till I close my eyes for good.\"",
+    "date_iso": "2025-09-22T16:49:07+08:00"
+  },
+  {
+    "entry": 46,
+    "file": "email-046.html",
+    "mbox_idx": 16,
+    "subject": "\"Shot through the heart! And you're to blame. You give love a bad name.\"",
+    "date_iso": "2025-09-29T17:59:42+08:00"
+  },
+  {
+    "entry": 47,
+    "file": "email-047.html",
+    "mbox_idx": 26,
+    "subject": "\"She asked me, 'Son when I grow old, will you buy me a house of gold  and when your father turns to stone, will you take care of me?'\"",
+    "date_iso": "2025-10-06T18:19:53+08:00"
+  },
+  {
+    "entry": 48,
+    "file": "email-048.html",
+    "mbox_idx": 33,
+    "subject": "\"Please stay. I want you, I need you. Oh God, don't take these  beautiful things that I've got.\"",
+    "date_iso": "2025-10-20T17:55:56+08:00"
+  },
+  {
+    "entry": 49,
+    "file": "email-049.html",
+    "mbox_idx": 50,
+    "subject": "\"I wipe my brow and I sweat my rust. I'm breathing in the chemicals.  *Breathing sound* *add a cough*\"",
+    "date_iso": "2025-10-27T20:53:39+08:00"
+  },
+  {
+    "entry": 50,
+    "file": "email-050.html",
+    "mbox_idx": 62,
+    "subject": "\"Time is a valuable thing. Watch it fly by as the pendulum swings.  Watch it count down till the end of the day. The clock ticks life away. It's  so unreal.\"",
+    "date_iso": "2025-11-03T21:07:35+08:00"
+  },
+  {
+    "entry": 51,
+    "file": "email-051.html",
+    "mbox_idx": 74,
+    "subject": "\"I set fire to the rain. Watch it pour...\"",
+    "date_iso": "2025-11-10T21:44:04+08:00"
+  },
+  {
+    "entry": 52,
+    "file": "email-052.html",
+    "mbox_idx": 52,
+    "subject": "\"Can you comethru?\"",
+    "date_iso": "2025-11-17T20:12:22+08:00"
+  },
+  {
+    "entry": 53,
+    "file": "email-053.html",
+    "mbox_idx": 11,
+    "subject": "\"So don't give up on me\"",
+    "date_iso": "2025-11-24T18:07:36+08:00"
+  },
+  {
+    "entry": 54,
+    "file": "email-054.html",
+    "mbox_idx": 23,
+    "subject": "\"Sweet Caroline. Bum bum bum!\"",
+    "date_iso": "2025-12-01T18:33:56+08:00"
+  },
+  {
+    "entry": 55,
+    "file": "email-055.html",
+    "mbox_idx": 13,
+    "subject": "\"I can show you the world. Take you wonder by wonder. Over, under,  and sideways on a magic carpet ride. A whole new world!\"",
+    "date_iso": "2025-12-08T21:12:40+08:00"
+  },
+  {
+    "entry": 56,
+    "file": "email-056.html",
+    "mbox_idx": 46,
+    "subject": "\"Sometimes I lay under the moon and thank God I'm breathing.\"",
+    "date_iso": "2025-12-15T18:44:19+08:00"
+  },
+  {
+    "entry": 57,
+    "file": "email-057.html",
+    "mbox_idx": 40,
+    "subject": "\"I don't want a lot for Christmas, there is just one thing I need. I  don't care about the presents underneath the Christmas tree.\"",
+    "date_iso": "2025-12-22T17:59:12+08:00"
+  },
+  {
+    "entry": 58,
+    "file": "email-058.html",
+    "mbox_idx": 55,
+    "subject": "\"I still wake up, I still see your ghost. O Lord I'm still not sure  what I stand for.\"",
+    "date_iso": "2025-12-29T18:33:32+08:00"
+  },
+  {
+    "entry": 59,
+    "file": "email-059.html",
+    "mbox_idx": 49,
+    "subject": "\"Help! I need somebody. Help! Is there anybody? Help!\"",
+    "date_iso": "2026-01-05T18:06:51+08:00"
+  },
+  {
+    "entry": 60,
+    "file": "email-060.html",
+    "mbox_idx": 27,
+    "subject": "\"Make me your radio and turn me up when you feel low. This melody was  meant for you, so sing along to the radio.\"",
+    "date_iso": "2026-01-12T17:31:08+08:00"
+  },
+  {
+    "entry": 61,
+    "file": "email-061.html",
+    "mbox_idx": 45,
+    "subject": "\"I look in the mirror and I'm tickled pink, I don't give a hoot about  what you think!\"",
+    "date_iso": "2026-01-19T18:14:46+08:00"
+  },
+  {
+    "entry": 62,
+    "file": "email-062.html",
+    "mbox_idx": 48,
+    "subject": "\"I love to see the temple!\"",
+    "date_iso": "2026-01-26T18:04:02+08:00"
+  },
+  {
+    "entry": 63,
+    "file": "email-063.html",
+    "mbox_idx": 25,
+    "subject": "\"So can I call you tonight?\"",
+    "date_iso": "2026-03-02T18:12:41+08:00"
+  },
+  {
+    "entry": 64,
+    "file": "email-064.html",
+    "mbox_idx": 7,
+    "subject": "\"I only showed up to tell you that everyone at this party's a vampire\"",
+    "date_iso": "2026-04-27T18:02:16+08:00"
+  },
+  {
+    "entry": 65,
+    "file": "email-065.html",
+    "mbox_idx": 53,
+    "subject": "\"If you want to deatroy my sweater, hold this thread as I walk away.\"",
+    "date_iso": "2026-06-22T16:32:55+08:00"
+  },
+  {
+    "entry": 66,
+    "file": "email-066.html",
+    "mbox_idx": 66,
+    "subject": "\"In my face is flashing signs: seek it out and ye shall find.\"",
+    "date_iso": "2026-06-29T17:15:11+08:00"
+  },
+  {
+    "entry": 67,
+    "file": "email-067.html",
+    "mbox_idx": 41,
+    "subject": "\"A wet world aches foe a splash of the sun\"",
+    "date_iso": "2026-07-13T17:58:36+08:00"
+  },
+  {
+    "entry": 68,
+    "file": "email-068.html",
+    "mbox_idx": 42,
+    "subject": "\"Can anybody find me somebody to [teach]?\"",
+    "date_iso": "2026-08-10T16:56:51+08:00"
+  },
+  {
+    "entry": 69,
+    "file": "email-069.html",
+    "mbox_idx": 8,
+    "subject": "\"Can't stop addicted to the shin dig\"",
+    "date_iso": "2026-08-17T17:41:36+08:00"
+  },
+  {
+    "entry": 70,
+    "file": "email-070.html",
+    "mbox_idx": 19,
+    "subject": "\"On a Wednesday in a café, I watched it begin again\"",
+    "date_iso": "2026-09-14T17:35:57+08:00"
+  },
+  {
+    "entry": 71,
+    "file": "email-071.html",
+    "mbox_idx": 21,
+    "subject": "\"Be my mirror, my sword, and shield. My missionaries in a foreign field.\"",
+    "date_iso": "2026-09-21T17:37:09+08:00"
+  }
+]

@@ -1,0 +1,19 @@
+# Raw photo archives and extracted/selected photo files (the pictures themselves)
+photos/*.zip
+photos/selected/
+photos/unzipped/
+drafts/extracted-photos/
+
+# Raw mail export — also too large for GitHub's 100MB per-file push limit
+Takeout/
+takeout-*.zip
+
+# Tool build artifacts, dependencies, and caches (incl. cached photo thumbnails)
+tools/photo-picker/node_modules/
+tools/photo-picker/__pycache__/
+tools/photo-picker/.previewcache/
+tools/photo-picker/.thumbcache/
+tools/photo-picker/app.log
+
+# Local/ephemeral session state
+.claude/*.lock
